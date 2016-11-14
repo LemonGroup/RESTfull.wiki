@@ -15,4 +15,5 @@
 
 Пример запроса по сайту lenta.ru, персоне Путин, с даты 2014-04-01 по дату 2015-12-01
 /stat/daily_stat?site=lenta.ru&person=путин&start_date=2014-04-01&end_date=2015-12-01
-Ответ:
+Ответ: 
+[{"date":"2014-04-01","numberOfNewPages":50},{"date":"2015-12-01","numberOfNewPages":100}]
