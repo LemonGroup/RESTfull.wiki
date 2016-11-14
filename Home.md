@@ -6,6 +6,7 @@
 
 /stat/over_stat?site=<название сайта>
 Пример запроса по lenta.ru: /stat/over_stat?site=lenta.ru
+
 Ответ:
 [ { "person":"Путин", "mentions":100000 }, { "person":"Медведев", "mentions":50000 }, { "person":"Навальный", "mentions":25000 } ]
 
@@ -16,6 +17,8 @@
 /stat/daily_stat?site=<название сайта>&person=<имя персоны (ignorecase)>&start_date=<yyyy-MM-dd>&end_date=<yyyy-MM-dd>
 
 Пример запроса по сайту lenta.ru, персоне Путин, с даты 2014-04-01 по дату 2015-12-01
+
 /stat/daily_stat?site=lenta.ru&person=путин&start_date=2014-04-01&end_date=2015-12-01
+
 Ответ: 
 [{"date":"2014-04-01","numberOfNewPages":50},{"date":"2015-12-01","numberOfNewPages":100}]
