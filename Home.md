@@ -8,6 +8,7 @@
 Пример запроса по lenta.ru: /stat/over_stat?site=lenta.ru
 
 Ответ:
+
 [{"person":"Путин","numberOfMentions":100000},{"person":"Медведев","numberOfMentions":50000},{"person":"Навальный","numberOfMentions":25000}]
 
 ###**2. Ежедневная статистика.** Запрос информации
