@@ -1,6 +1,6 @@
 #Спецификация API 
 
-##Разделы
+##Разделы для API пользователя
 
 ###**1. Общая статистика.** Запрос информации о всех персонах упоминаемых на определённом сайте.
 
@@ -26,34 +26,103 @@
 
 
 
+##Разделы для API администратора
 
+###**3. Справочник "Персоны".**
+ * **GET**
+ **Запрос:**
 
----------Персоны----------
-curl -H "Content-Type: application/json" -X GET http://localhost:8080/catalog/persons
-[{"personName":"Путин"},{"personName":"Медведев"},{"personName":"Навальный"}]
-curl -H "Content-Type: application/json" -X POST -d '{"personName":"Путин"}' http://localhost:8080/catalog/persons
-{"personName":"Путин"}
-curl -H "Content-Type: application/json" -X PUT -d '{"personName":"Путин"}' http://localhost:8080/catalog/persons/Путин
-{"personName":"Путин"}
-curl -H "Content-Type: application/json" -X DELETE http://localhost:8080/catalog/persons/Путин
-{"personName":"Путин"}
+ curl -H "Content-Type: application/json" -X GET http://localhost:8080/catalog/persons
 
----------Ключи------------
-curl -H "Content-Type: application/json" -X GET http://localhost:8080/catalog/keywords?person=Путин
+ **Ответ:**
+ [{"personName":"Путин"},{"personName":"Медведев"},{"personName":"Навальный"}]
+
+*  **CREATE**
+ **Запрос:**
+
+ curl -H "Content-Type: application/json" -X POST -d '{"personName":"Путин"}' http://localhost:8080/catalog/persons
+
+ **Ответ:**
+ {"personName":"Путин"}
+
+* **UPDATE**
+ **Запрос:**
+
+ curl -H "Content-Type: application/json" -X PUT -d '{"personName":"Путин"}' http://localhost:8080/catalog/persons/Путин
+
+ **Ответ:**
+ {"personName":"Путин"}
+
+* **DELETE**
+ **Запрос:**
+
+ curl -H "Content-Type: application/json" -X DELETE http://localhost:8080/catalog/persons/Путин
+
+ **Ответ:**
+ {"personName":"Путин"}
+
+###**4. Справочник "Ключи".**
+ * **GET**
+ **Запрос:**
+
+ curl -H "Content-Type: application/json" -X GET http://localhost:8080/catalog/keywords?person=Путин
+
+ **Ответ:**
 [{"keyWord":"Путину"},{"keyWord":"Путина"}]
-curl -H "Content-Type: application/json" -X POST -d '{"keyWord":"Путиных"}' http://localhost:8080/catalog/keywords/Путин
+
+*  **CREATE**
+ **Запрос:**
+
+ curl -H "Content-Type: application/json" -X POST -d '{"keyWord":"Путиных"}' http://localhost:8080/catalog/keywords/Путин
+
+ **Ответ:**
 {"keyWord":"Путиных"}
-curl -H "Content-Type: application/json" -X PUT -d '{"keyWord":"Путиных"}' http://localhost:8080/catalog/keywords/Путин/Путину
+
+*  **UPDATE**
+ **Запрос:**
+
+ curl -H "Content-Type: application/json" -X PUT -d '{"keyWord":"Путиных"}' http://localhost:8080/catalog/keywords/Путин/Путину
+
+ **Ответ:**
 {"keyWord":"Путиных"}
-curl -H "Content-Type: application/json" -X DELETE http://localhost:8080/catalog/keywords/Путин/Путину
+
+*  **DELETE**
+ **Запрос:**
+
+ curl -H "Content-Type: application/json" -X DELETE http://localhost:8080/catalog/keywords/Путин/Путину
+
+ **Ответ:**
 {"keyWord":"Путину"}
 
---------Сайты---------------
-curl -H "Content-Type: application/json" -X GET http://localhost:8080/catalog/sites
+###**5. Справочник "Сайты".**
+ * **GET**
+ **Запрос:**
+
+ curl -H "Content-Type: application/json" -X GET http://localhost:8080/catalog/sites
+
+ **Ответ:**
 [{"site":"lenta.ru"},{"site":"rbc.ru"}]
-curl -H "Content-Type: application/json" -X POST -d '{"site":"lenta.ru"}' http://localhost:8080/catalog/sites
+
+*  **CREATE**
+ **Запрос:**
+
+ curl -H "Content-Type: application/json" -X POST -d '{"site":"lenta.ru"}' http://localhost:8080/catalog/sites
+
+ **Ответ:**
 {"site":"lenta.ru"}
-curl -H "Content-Type: application/json" -X PUT -d '{"site":"politikus.ru"}' http://localhost:8080/catalog/sites/lenta.ru/
+
+*  **UPDATE**
+ **Запрос:**
+
+ curl -H "Content-Type: application/json" -X PUT -d '{"site":"politikus.ru"}' http://localhost:8080/catalog/sites/lenta.ru/
+
+ **Ответ:**
 {"site":"politikus.ru"}
-curl -H "Content-Type: application/json" -X DELETE http://localhost:8080/catalog/sites/lenta.ru/
+
+*  **DELETE**
+ **Запрос:**
+
+ curl -H "Content-Type: application/json" -X DELETE http://localhost:8080/catalog/sites/lenta.ru/
+
+ **Ответ:**
 {"site":"lenta.ru"}
