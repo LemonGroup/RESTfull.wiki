@@ -23,3 +23,37 @@
 
 Ответ: 
 [{"date":"2014-04-01","numberOfNewPages":50},{"date":"2015-12-01","numberOfNewPages":100}]
+
+
+
+
+
+---------Персоны----------
+curl -H "Content-Type: application/json" -X GET http://localhost:8080/catalog/persons
+[{"personName":"Путин"},{"personName":"Медведев"},{"personName":"Навальный"}]
+curl -H "Content-Type: application/json" -X POST -d '{"personName":"Путин"}' http://localhost:8080/catalog/persons
+{"personName":"Путин"}
+curl -H "Content-Type: application/json" -X PUT -d '{"personName":"Путин"}' http://localhost:8080/catalog/persons/Путин
+{"personName":"Путин"}
+curl -H "Content-Type: application/json" -X DELETE http://localhost:8080/catalog/persons/Путин
+{"personName":"Путин"}
+
+---------Ключи------------
+curl -H "Content-Type: application/json" -X GET http://localhost:8080/catalog/keywords?person=Путин
+[{"keyWord":"Путину"},{"keyWord":"Путина"}]
+curl -H "Content-Type: application/json" -X POST -d '{"keyWord":"Путиных"}' http://localhost:8080/catalog/keywords/Путин
+{"keyWord":"Путиных"}
+curl -H "Content-Type: application/json" -X PUT -d '{"keyWord":"Путиных"}' http://localhost:8080/catalog/keywords/Путин/Путину
+{"keyWord":"Путиных"}
+curl -H "Content-Type: application/json" -X DELETE http://localhost:8080/catalog/keywords/Путин/Путину
+{"keyWord":"Путину"}
+
+--------Сайты---------------
+curl -H "Content-Type: application/json" -X GET http://localhost:8080/catalog/sites
+[{"site":"lenta.ru"},{"site":"rbc.ru"}]
+curl -H "Content-Type: application/json" -X POST -d '{"site":"lenta.ru"}' http://localhost:8080/catalog/sites
+{"site":"lenta.ru"}
+curl -H "Content-Type: application/json" -X PUT -d '{"site":"politikus.ru"}' http://localhost:8080/catalog/sites/lenta.ru/
+{"site":"politikus.ru"}
+curl -H "Content-Type: application/json" -X DELETE http://localhost:8080/catalog/sites/lenta.ru/
+{"site":"lenta.ru"}
