@@ -11,34 +11,46 @@
 {"token":"this-is-fake-token","groupId":3,"privilege":2}
 
 ###**2. Запросы работы со справочниками.**##
-В заголовок нужно указать
+
+В заголовок нужно указать:
+
 "Content-Type: application/json"
+
 "Auth-Token: здесь_указывается_токен"
 
 Данные передаются в теле запроса в формате json 
 
 ###**2.1. Справочник "Персоны".**
+
  * **GET. Запрос всех персон**
+
  **Запрос:**
+
 /catalog/persons
 
 **Ответ**
+
 [{"id":1,"personName":"Путин"},{"id":2,"personName":"Медведев"},{"id":3,"personName":"Навальный"}]
 
 Пример теста: 
+
 curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X GET http://localhost:8080/catalog/persons                         
 
 
  * **POST. Создание персоны:**
+
  **Запрос:**
 
 /catalog/persons
 
 Тело запроса:
+
 {"personName":"Путин"}
 
  **Ответ**
+
 в ответ возвращается созданный объект с ID
+
 {"id":345,"personName":"Путин"}
 
 Пример теста curl:
@@ -47,15 +59,18 @@ curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X 
 
 
 * **PUT. Изменение персоны:**
+
  **Запрос:**
 
 /catalog/persons
 
-JSON, в теле запроса указывается id персоны и ее новое имя:
+JSON: в теле запроса указывается id персоны и ее новое имя:
 {"id":345,"personName":"Путин"}
 
  **Ответ**
+
 в ответ возвращается измененный объект с ID
+
 {"id":345,"personName":"Путин"}
 
 Пример теста curl:
@@ -63,14 +78,18 @@ JSON, в теле запроса указывается id персоны и е�
 curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X PUT -d '{"id":345,"personName":"Путин"}' http://localhost:8080/catalog/persons
 
 * **DELETE. Удаление персоны:**
+
  **Запрос:**
 
 В URL в качестве path переменной указывается id персоны которую нужно удалить
+
 /catalog/persons/{id}
 
 
  **Ответ**
+
 в ответ возвращается удалённый объект с ID
+
 {"id":345,"personName":"Путин"}
 
 Пример теста curl:
@@ -80,27 +99,36 @@ curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X 
 ------------
 
 ###**2.2. Справочник "Ключевые слова".**
+
  * **GET. Запрос всех ключевых слов**
+
  **Запрос:**
+
 /catalog/keywords
 
 **Ответ**
+
 [{"id":1,"personId":1,"keyword":"Путину"},{"id":2,"personId":1,"keyword":"Путина"},{"id":3,"personId":2,"keyword":"Медведеву"},{"id":4,"personId":2,"keyword":"Медведева"},{"id":5,"personId":3,"keyword":"Навального"},{"id":6,"personId":3,"keyword":"Навальному"}]
 
 Пример теста: 
+
 curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X GET http://localhost:8080/catalog/keywords                         
 
 
  * **POST. Создание ключевого слова:**
+
  **Запрос:**
 
 /catalog/keywords
 
 Тело запроса:
+
 {"personId":3,"keyword":"Путине"}
 
  **Ответ**
+
 в ответ возвращается созданный объект с ID
+
 {"id":345,"personName":"Путин"}
 
 Пример теста curl:
@@ -109,15 +137,19 @@ curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X 
 
 
 * **PUT. Изменение персоны:**
+
  **Запрос:**
 
 /catalog/keywords
 
-JSON, в теле запроса указывается id персоны и ее новое имя:
+JSON: в теле запроса указывается id персоны и ее новое имя:
+
 {"id":345,"keyword":"Путин"}
 
  **Ответ**
+
 в ответ возвращается измененный объект с ID
+
 {"id":345,"keyword":"Путин"}
 
 Пример теста curl:
@@ -125,14 +157,18 @@ JSON, в теле запроса указывается id персоны и е�
 curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X PUT -d '{"id":345,"keyword":"Путине"}' http://localhost:8080/catalog/keywords
 
 * **DELETE. Удаление персоны:**
+
  **Запрос:**
 
 В URL в качестве path переменной указывается id ключевого слово которое нужно удалить
+
 /catalog/keywords/{id}
 
 
  **Ответ**
+
 в ответ возвращается удалённый объект с ID
+
 {"id":345,"keyword":"Путину"}
 
 Пример теста curl:
@@ -142,27 +178,36 @@ curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X 
 ---------
 
 ###**2.3. Справочник "Сайты".**
+
  * **GET. Запрос всех сайтов**
+
  **Запрос:**
+
 /catalog/sites
 
 **Ответ**
+
 [{"id":1,"site":"lenta.ru"},{"id":2,"site":"rbc.ru"}]
 
 Пример теста: 
+
 curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X GET http://localhost:8080/catalog/persons                         
 
 
  * **POST. Создание сайта:**
+
  **Запрос:**
 
 /catalog/sites
 
 Тело запроса:
+
 {"site":"lenta.ru"}
 
  **Ответ**
+
 в ответ возвращается созданный объект с ID
+
 {"id":345,"site":"lenta.ru"}
 
 Пример теста curl:
@@ -175,11 +220,14 @@ curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X 
 
 /catalog/sites
 
-JSON, в теле запроса указывается id сайта и его новое имя:
+JSON: в теле запроса указывается id сайта и его новое имя:
+
 {"id":345,"site":"lenta.ru"}
 
  **Ответ**
+
 в ответ возвращается измененный объект с ID
+
 {"id":345,"site":"lenta.ru"}
 
 Пример теста curl:
@@ -187,14 +235,18 @@ JSON, в теле запроса указывается id сайта и его 
 curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X PUT -d '{"id":345,"site":"lenta.ru"}' http://localhost:8080/catalog/sites
 
 * **DELETE. Удаление сайта:**
+
  **Запрос:**
 
 В URL в качестве path переменной указывается id сайта который нужно удалить
+
 /catalog/sites/{id}
 
 
  **Ответ**
+
 в ответ возвращается удалённый объект с ID
+
 {"id":345,"site":"lenta.ru"}
 
 Пример теста curl:
@@ -204,8 +256,8 @@ curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X 
 
 ###**2. Общая статистика.** Запрос информации о всех персонах упоминаемых на определённом сайте.
 
-/stat/over_stat?site=<название сайта>
-Пример запроса по lenta.ru: /stat/over_stat?site=lenta.ru
+/stat/over_stat?siteId=<id сайта>
+Пример запроса по lenta.ru: /stat/over_stat?siteId=323
 
 Ответ:
 
@@ -218,11 +270,11 @@ curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X 
  
 Формат даты SimpleDateFormat yyyy-MM-dd
 
-/stat/daily_stat?site=<название сайта>&person=<имя персоны (ignorecase)>&start_date=<yyyy-MM-dd>&end_date=<yyyy-MM-dd>
+/stat/daily_stat?siteId=<Id сайта>&personId=<Id персоны>&start_date=<yyyy-MM-dd>&end_date=<yyyy-MM-dd>
 
 Пример запроса по сайту lenta.ru, персоне Путин, с даты 2014-04-01 по дату 2015-12-01
 
-/stat/daily_stat?site=lenta.ru&person=путин&start_date=2014-04-01&end_date=2015-12-01
+/stat/daily_stat?site=344&person=2342&start_date=2014-04-01&end_date=2015-12-01
 
 Ответ: 
 [{"date":"2014-04-01","numberOfNewPages":50},{"date":"2015-12-01","numberOfNewPages":100}]
