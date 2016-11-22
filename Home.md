@@ -191,7 +191,7 @@
 
  Пример теста: 
 
- curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X GET http://localhost:8080/catalog/persons                         
+ curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X GET http://localhost:8080/catalog/sites                         
 
 
  * **POST. Создание сайта:**
