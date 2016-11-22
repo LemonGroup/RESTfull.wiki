@@ -1,7 +1,7 @@
 #Спецификация API 
 
 ##Разделы для API пользователя
-###**1.Авторизация клиента, получение токена **
+###*1.Авторизация клиента, получение токена *
 Запрос:
 
 /user/auth?user=testuser&pass=testpass
@@ -129,7 +129,7 @@ curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X 
 
 в ответ возвращается созданный объект с ID
 
-{"id":345,"personName":"Путин"}
+{"id":345,"keyword":"Путине"}
 
 Пример теста curl:
 
