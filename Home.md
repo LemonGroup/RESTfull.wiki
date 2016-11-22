@@ -136,7 +136,7 @@
  curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X POST -d '{"personId":3,"keyword":"Путине"}' http://localhost:8080/catalog/keywords
 
 
- * **PUT. Изменение персоны:**
+ * **PUT. Изменение ключевого слова:**
 
  **Запрос:**
 
@@ -156,7 +156,7 @@
 
  curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X PUT -d '{"id":345,"keyword":"Путине"}' http://localhost:8080/catalog/keywords
 
- * **DELETE. Удаление персоны:**
+ * **DELETE. Удаление ключевого слова:**
 
  **Запрос:**
 
