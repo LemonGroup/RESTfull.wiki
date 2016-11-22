@@ -254,8 +254,8 @@
  curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X DELETE http://localhost:8080/catalog/sites/345
 
 
- ###**3.API для просмотра статистики
- 3.1. Общая статистика.** Запрос информации о всех персонах упоминаемых на определённом сайте.
+ ###**3.API для просмотра статистики**
+ **3.1. Общая статистика.** Запрос информации о всех персонах упоминаемых на определённом сайте.
 
  /stat/over_stat?siteId=<id сайта>
  Пример запроса по lenta.ru: /stat/over_stat?siteId=323
