@@ -26,15 +26,15 @@
 
  **Запрос:**
 
-/catalog/persons
+ /catalog/persons
 
-**Ответ**
+ **Ответ:**
 
-[{"id":1,"personName":"Путин"},{"id":2,"personName":"Медведев"},{"id":3,"personName":"Навальный"}]
+ [{"id":1,"personName":"Путин"},{"id":2,"personName":"Медведев"},{"id":3,"personName":"Навальный"}]
 
-Пример теста: 
+ Пример теста: 
 
-curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X GET http://localhost:8080/catalog/persons                         
+ curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X GET http://localhost:8080/catalog/persons                         
 
 
  * **POST. Создание персоны:**
