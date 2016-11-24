@@ -277,7 +277,12 @@
 
  Пример запроса по сайту lenta.ru, персоне Путин, с даты 2014-04-01 по дату 2015-12-01
 
- /stat/daily_stat?siteId=344&personId=2342&start_date=2014-04-01&end_date=2015-12-01
+ /stat/daily_stat?siteId=1&personId=2&start_date=2014-04-01&end_date=2015-12-01
+
+Пример теста curl:
+
+curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X GET 'http://localhost:8080/stat/daily_stat?siteId=1&personId=2&start_date=2014-04-01&end_date=2015-12-01'
+
 
  **Ответ:** 
  [{"date":"2014-04-01","numberOfNewPages":50},{"date":"2015-12-01","numberOfNewPages":100}]
