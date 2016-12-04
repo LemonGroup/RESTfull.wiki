@@ -8,34 +8,35 @@
 
  Запрос проверки имени пользователя.
 
- /user/reguser/check_user?username=egor
+ _/user/reguser/check_user?username=egor_
 
  Если имя пользователя свободно в ответе сервера установлен http статус 200 - OK, и напротив если пользователь занят в ответе будет статус 409 - Conflict. 
   
- Пример теста: curl -X POST -I http://localhost:8080/user/reguser/check_user?username=egor
+ Пример теста: _curl -X POST -I http://localhost:8080/user/reguser/check_user?username=egor_
 
  Запрос проверки email пользователя.
 
- /user/reguser/check_email?email=foo@me.com
+ _/user/reguser/check_email?email=foo@me.com_
 
  Ответы сервера аналогичны проверке имени пользователя.
 
- Пример теста: curl -X POST -I http://localhost:8080/user/reguser/check_email?email=foo@me.com
+ Пример теста: _curl -X POST -I http://localhost:8080/user/reguser/check_email?email=foo@me.com_
 
- Регистрация нового пользователя
- curl -H "Content-Type: application/json" -X POST -d '{"username":"vasily","password":"qwerty","email":"vasiliy@me.com"}'       http://localhost:8080/user/reguser.
+ Регистрация нового пользователя:
+
+ _curl -H "Content-Type: application/json" -X POST -d '{"username":"vasily","password":"qwerty","email":"vasiliy@me.com"}'       http://localhost:8080/user/reguser_
 
  В теле запроса передаётся json с данными пользователя.
 
  В ответ возвращается json c id созданного пользователя и уровнем привилегий, в ответе не передаётся пароль
 
- {"id":9,"username":"vasily","email":"vasiliy@me.com","privilege":2} 
+ _{"id":9,"username":"vasily","email":"vasiliy@me.com","privilege":2}_ 
 
-  ****##Уровни привилегий.
+   **Уровни привилегий.**
 
  Параметр privilege в теле json указывает на уровень доступа пользователя и имеет константные значения: 1 - обычный пользователь, доступны функции просмотра общей и ежедневной статистики, изменение своего пароля и email; 2 - администратор группы, имеет право редактировать все справочники, создавать удалять пользователей в своей группе и деалть простых пользователей администраторами и наоборот. 
 
-  ****##Сущность "Группа".
+   **Сущность "Группа".**
 
  При регистрации нового пользователя автоматически создаётся группа имя которой совпадает с именем пользователя. Группа используется для разделения экземпляров статистики одних пользователей от статистики других пользователей. К примеру одному пользователю нужна статистика упоминаний Путина на сайте rbc.ru, другому нужна статистика упоминаний Навального на сайте ria.ru. Обе эти статистики полностью изолированы, первый пользователь не будет видеть статистику второго пользователя. Сущность группа существует только на сервере, приложениям не передаётся. 
  Когда пользователь регистрируется он становиться администратором своей группы. В последствии администратор может создавать новых пользователей в своей группе, пользователи могут так же быть администраторами в этой группе или иметь ограниченные права.
@@ -48,11 +49,11 @@
 
  Запрос авторизации:
 
- /user/auth?user=testuser&pass=testpass
+ _/user/auth?user=testuser&pass=testpass_
 
  Ответ: в ответ передаётся token. 
 
- {"token":"this-is-fake-token"}
+ _{"token":"this-is-fake-token"}_
 
  Каждый раз при авторизации пользователя методом auth на сервере генерируется новый токен, но прежний токен при этом не   удаляется, это сделано для возможности иметь множество токенов одному пользователю и возможность серверу отличать приложения с которых обратился пользователь. Например мобильная версия авторизуется одним токеном, декстоп приложение другим. Таким образом приложение должно использовать авторизацию логином/паролем только в том случае если в shared  preference отсутствует токен. 
 
@@ -60,7 +61,7 @@
 
  В формат передачи токена в заголовке:
 
- "Auth-Token: здесь_указывается_токен"
+ _"Auth-Token: здесь_указывается_токен"_
 
 ------------
 
@@ -70,37 +71,42 @@
 
  Запрос:
 
- /catalog/accounts
+ _/catalog/accounts_
  
  Пример ответа:
 
- [{"id":5,"username":"anton","email":null,"privilege":1},{"id":6,"username":"muslim","email":null,"privilege":2}]
+ _[{"id":5,"username":"anton","email":null,"privilege":1},{"id":6,"username":"muslim","email":null,"privilege":2}]_
 
- Пример теста: curl -H "Content-Type: application/json; charset: UTF-8" -H "Auth-Token: this-is-fake-token" -X GET   http://localhost:8080/catalog/accounts
+ Пример теста: 
+
+ _curl -H "Content-Type: application/json; charset: UTF-8" -H "Auth-Token: this-is-fake-token" -X GET   http://localhost:8080/catalog/accounts_
 
 * **POST. Создание нового пользователя**
 
  Запрос:
 
- /catalog/accounts
+ _/catalog/accounts_
  
  Пример ответа:
 
- {"id":8,"username":"egor","email":"anton@me.com","privilege":1}
+ _{"id":8,"username":"egor","email":"anton@me.com","privilege":1}_
 
- Пример теста: curl -H "Content-Type: application/json; charset: UTF-8" -H "Auth-Token: this-is-fake-token" -X POST -d '{"username":"egor","password":"qwerty1","email":"anton@me.com","privilege":1}'   http://localhost:8080/catalog/accounts
+ Пример теста: 
+ _curl -H "Content-Type: application/json; charset: UTF-8" -H "Auth-Token: this-is-fake-token" -X POST -d '{"username":"egor","password":"qwerty1","email":"anton@me.com","privilege":1}'   http://localhost:8080/catalog/accounts_
 
 * **DELETE. Удаление пользователя**
 
  Запрос в path variable указывается id пользователя которого нужно удалить:
 
- /catalog/accounts/{id}
+ _/catalog/accounts/{id}_
  
  Пример ответа:
 
  При успешном удалении ответ приходит с http статусом Ok. При отсутствии пользователя, Http статус: NO_CONTENT
 
- Пример теста: curl -H "Content-Type: application/json; charset: UTF-8" -H "Auth-Token: this-is-fake-token" -X DELETE http://localhost:8080/catalog/accounts/11
+ Пример теста: 
+
+ _curl -H "Content-Type: application/json; charset: UTF-8" -H "Auth-Token: this-is-fake-token" -X DELETE http://localhost:8080/catalog/accounts/11_
 
  Запросы редактирования пользователей 
 
@@ -108,19 +114,19 @@
 
  Пример использования:
 
- curl -H "Content-Type: application/json; charset: UTF-8" -H "Auth-Token: this-is-fake-token" -X PUT -d '{"id":10,"privilege":2}' http://localhost:8080/catalog/accounts/privilege
+ _curl -H "Content-Type: application/json; charset: UTF-8" -H "Auth-Token: this-is-fake-token" -X PUT -d '{"id":10,"privilege":2}' http://localhost:8080/catalog/accounts/privilege_
 
 * **PUT. Изменение email**
 
  Пример использования:
 
- curl -H "Content-Type: application/json; charset: UTF-8" -H "Auth-Token: this-is-fake-token" -X PUT -d '{"id":10,"email":"carlson@gmail.com"}' http://localhost:8080/catalog/accounts/email
+ _curl -H "Content-Type: application/json; charset: UTF-8" -H "Auth-Token: this-is-fake-token" -X PUT -d '{"id":10,"email":"carlson@gmail.com"}' http://localhost:8080/catalog/accounts/email_
 
 * **PUT. Изменение пароля**
 
  Пример использования:
 
- curl -H "Content-Type: application/json; charset: UTF-8" -H "Auth-Token: this-is-fake-token" -X PUT -d '{"id":10,"password":"reewr034k"}' http://localhost:8080/catalog/accounts/password
+ _curl -H "Content-Type: application/json; charset: UTF-8" -H "Auth-Token: this-is-fake-token" -X PUT -d '{"id":10,"password":"reewr034k"}' http://localhost:8080/catalog/accounts/password_
 
 ------------
 
@@ -135,56 +141,56 @@
 
  **Запрос:**
 
- /catalog/persons
+ _/catalog/persons_
 
  **Ответ:**
 
- [{"id":1,"personName":"Путин"},{"id":2,"personName":"Медведев"},{"id":3,"personName":"Навальный"}]
+ _[{"id":1,"personName":"Путин"},{"id":2,"personName":"Медведев"},{"id":3,"personName":"Навальный"}]_
 
  Пример теста: 
 
- curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X GET http://localhost:8080/catalog/persons                         
+ _curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X GET http://localhost:8080/catalog/persons_                         
 
 
  * **POST. Создание персоны:**
 
  **Запрос:**
 
- /catalog/persons
+ _/catalog/persons_
 
  Тело запроса:
 
- {"personName":"Путин"}
+ _{"personName":"Путин"}_
 
  **Ответ:**
 
  в ответ возвращается созданный объект с ID
 
- {"id":345,"personName":"Путин"}
+ _{"id":345,"personName":"Путин"}_
 
  Пример теста curl:
 
- curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X POST -d '{"personName":"Путин"}' http://localhost:8080/catalog/persons
+ _curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X POST -d '{"personName":"Путин"}' http://localhost:8080/catalog/persons_
 
 
  * **PUT. Изменение персоны:**
 
  **Запрос:**
 
- /catalog/persons
+ _/catalog/persons_
 
  JSON: в теле запроса указывается id персоны и ее новое имя:
- {"id":345,"personName":"Путин"}
+ _{"id":345,"personName":"Путин"}_
 
  **Ответ:**
 
  в ответ возвращается измененный объект с ID
 
- {"id":345,"personName":"Путин"}
+ _{"id":345,"personName":"Путин"}_
 
  Пример теста curl:
 
- curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X PUT -d '{"id":345,"personName":"Путин"}' http://localhost:8080/catalog/persons
+ _curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X PUT -d '{"id":345,"personName":"Путин"}' http://localhost:8080/catalog/persons_
 
  * **DELETE. Удаление персоны:**
 
@@ -192,7 +198,7 @@
 
  В URL в качестве path переменной указывается id персоны которую нужно удалить
 
- /catalog/persons/{id}
+ _/catalog/persons/{id}_
 
 
  **Ответ:**
@@ -201,7 +207,7 @@
 
  Пример теста curl:
 
- curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X DELETE http://localhost:8080/catalog/persons/345
+ _curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X DELETE http://localhost:8080/catalog/persons/1_
 
 ------------
 
@@ -211,48 +217,48 @@
 
  **Запрос:**
 
- /catalog/keywords
+ _/catalog/keywords_
 
  **Ответ**
 
- [{"id":1,"personId":1,"keyword":"Путину"},{"id":2,"personId":1,"keyword":"Путина"},  {"id":3,"personId":2,"keyword":"Медведеву"},{"id":4,"personId":2,"keyword":"Медведева"},{"id":5,"personId":3,"keyword":"Навального"},{"id":6,"personId":3,"keyword":"Навальному"}]
+ _[{"id":1,"personId":1,"keyword":"Путину"},{"id":2,"personId":1,"keyword":"Путина"},  {"id":3,"personId":2,"keyword":"Медведеву"},{"id":4,"personId":2,"keyword":"Медведева"},{"id":5,"personId":3,"keyword":"Навального"},{"id":6,"personId":3,"keyword":"Навальному"}]_
 
  Пример теста: 
 
- curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X GET http://localhost:8080/catalog/keywords                         
+ _curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X GET http://localhost:8080/catalog/keywords_                         
 
 
  * **POST. Создание ключевого слова:**
 
  **Запрос:**
 
- /catalog/keywords
+ _/catalog/keywords_
 
  Тело запроса:
 
- {"personId":3,"keyword":"Путине"}
+ _{"personId":3,"keyword":"Путине"}_
 
  **Ответ:**
 
  в ответ возвращается созданный объект с ID
 
- {"id":150,"personId":3,"keyword":"Путине"}
+ _{"id":150,"personId":3,"keyword":"Путине"}_
 
  Пример теста curl:
 
- curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X POST -d '{"personId":3,"keyword":"Путине"}' http://localhost:8080/catalog/keywords
+ _curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X POST -d '{"personId":3,"keyword":"Путине"}' http://localhost:8080/catalog/keywords_
 
 
  * **PUT. Изменение ключевого слова:**
 
  **Запрос:**
 
- /catalog/keywords
+ _/catalog/keywords_
 
 
  JSON: в теле запроса указывается id ключевого слова и его новое значение:
 
- {"id":345,"keyword":"Путине"}
+ _{"id":345,"keyword":"Путине"}_
 
 
  **Ответ**
@@ -260,12 +266,12 @@
  в ответ возвращается измененный объект с ID
 
 
- {"id":345,"keyword":"Путине"}
+ _{"id":345,"keyword":"Путине"}_
 
 
  Пример теста curl:
 
- curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X PUT -d '{"id":345,"keyword":"Путине"}' http://localhost:8080/catalog/keywords
+ _curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X PUT -d '{"id":345,"keyword":"Путине"}' http://localhost:8080/catalog/keywords_
 
  * **DELETE. Удаление ключевого слова:**
 
@@ -273,7 +279,7 @@
 
  В URL в качестве path переменной указывается id ключевого слово которое нужно удалить
 
- /catalog/keywords/{id}
+ _/catalog/keywords/{id}_
 
 
  **Ответ**
@@ -282,7 +288,7 @@
 
  Пример теста curl:
 
- curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X DELETE http://localhost:8080/catalog/keywords/345
+ _curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X DELETE http://localhost:8080/catalog/keywords/1)
 
 ---------
 
@@ -292,56 +298,56 @@
 
  **Запрос:**
 
- /catalog/sites
+ _/catalog/sites_
 
  **Ответ:**
 
- [{"id":1,"site":"lenta.ru"},{"id":2,"site":"rbc.ru"}]
+ _[{"id":1,"site":"lenta.ru"},{"id":2,"site":"rbc.ru"}]_
 
  Пример теста: 
 
- curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X GET http://localhost:8080/catalog/sites                         
+ _curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X GET http://localhost:8080/catalog/sites_                         
 
 
  * **POST. Создание сайта:**
 
  **Запрос:**
 
- /catalog/sites
+ _/catalog/sites_
 
  Тело запроса:
 
- {"site":"lenta.ru"}
+ _{"site":"lenta.ru"}_
 
  **Ответ**
 
  в ответ возвращается созданный объект с ID
 
- {"id":345,"site":"lenta.ru"}
+ _{"id":345,"site":"lenta.ru"}_
 
  Пример теста curl:
 
- curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X POST -d '{"site":"lenta.ru"}' http://localhost:8080/catalog/sites
+ _curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X POST -d '{"site":"lenta.ru"}' http://localhost:8080/catalog/sites_
 
 
  * **PUT. Изменение сайта:**
  **Запрос:**
 
- /catalog/sites
+ _/catalog/sites_
 
  JSON: в теле запроса указывается id сайта и его новое имя:
 
- {"id":345,"site":"lenta.ru"}
+ _{"id":345,"site":"lenta.ru"}_
 
  **Ответ:**
 
  в ответ возвращается измененный объект с ID
 
- {"id":345,"site":"lenta.ru"}
+ _{"id":345,"site":"lenta.ru"}_
 
  Пример теста curl:
 
- curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X PUT -d '{"id":345,"site":"lenta.ru"}' http://localhost:8080/catalog/sites
+ _curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X PUT -d '{"id":345,"site":"lenta.ru"}' http://localhost:8080/catalog/sites_
 
  * **DELETE. Удаление сайта:**
 
@@ -349,7 +355,7 @@
 
  В URL в качестве path переменной указывается id сайта который нужно удалить
 
- /catalog/sites/{id}
+ _/catalog/sites/{id}_
 
 
  **Ответ:**
@@ -359,25 +365,25 @@
 
  Пример теста curl:
 
- curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X DELETE http://localhost:8080/catalog/sites/345
+ _curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X DELETE http://localhost:8080/catalog/sites/345_
 
 
  ###**4. Запросы просмотра статистики**
  В заголовке нужно указать:
 
- "Content-Type: application/json"
+ _"Content-Type: application/json"_
 
- "Auth-Token: здесь_указывается_токен"
+ _"Auth-Token: здесь_указывается_токен"_
 
 
  **4.1. Общая статистика.** Запрос информации о всех персонах упоминаемых на определённом сайте.
 
- /stat/over_stat?siteId=<id сайта>
- Пример запроса по lenta.ru: /stat/over_stat?siteId=323
+ _/stat/over_stat?siteId=<id сайта>_
+ Пример запроса по lenta.ru: /stat/over_stat?siteId=2
 
  **Ответ:**
 
- [{"person":"Путин","numberOfMentions":100000},{"person":"Медведев","numberOfMentions":50000},{"person":"Навальный","numberOfMentions":25000}]
+ _[{"person":"Путин","numberOfMentions":100000},{"person":"Медведев","numberOfMentions":50000},{"person":"Навальный","numberOfMentions":25000}]_
 
 
 
@@ -386,19 +392,19 @@
  
  Формат даты SimpleDateFormat yyyy-MM-dd
 
- /stat/daily_stat?siteId=<Id сайта>&personId=<Id персоны>&start_date=<yyyy-MM-dd>&end_date=<yyyy-MM-dd>
+ _/stat/daily_stat?siteId=<Id сайта>&personId=<Id персоны>&start_date=<yyyy-MM-dd>&end_date=<yyyy-MM-dd>_
 
  Пример запроса по сайту lenta.ru, персоне Путин, с даты 2014-04-01 по дату 2015-12-01
 
- /stat/daily_stat?siteId=1&personId=2&start_date=2014-04-01&end_date=2015-12-01
+ _/stat/daily_stat?siteId=1&personId=2&start_date=2014-04-01&end_date=2015-12-01_
 
-Пример теста curl:
+ Пример теста curl:
 
-curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X GET 'http://localhost:8080/stat/daily_stat?siteId=1&personId=2&start_date=2014-04-01&end_date=2015-12-01'
+ _curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X GET 'http://localhost:8080/stat/daily_stat?siteId=1&personId=2&start_date=2014-04-01&end_date=2015-12-01'_
 
 
- **Ответ:** 
- [{"date":"2014-04-01","numberOfNewPages":50},{"date":"2015-12-01","numberOfNewPages":100}]
+  **Ответ:** 
+ _[{"date":"2014-04-01","numberOfNewPages":50},{"date":"2015-12-01","numberOfNewPages":100}]_
 
 
 
