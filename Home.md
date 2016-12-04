@@ -4,7 +4,7 @@
 
 ###1.1.  Регистрация пользователя.
 
- Перед регистрацией нового пользователя необходимо сделать проверку того, что имя пользователя и email не заняты.Email необходим для восстановления забытого пароля, новый пароль будет выслан на указанный пользователем email.
+ Перед регистрацией нового пользователя необходимо сделать проверку того, что имя пользователя и email не заняты. Email необходим для восстановления забытого пароля, новый пароль будет выслан на указанный пользователем email.
 
  Запрос проверки имени пользователя.
 
@@ -31,12 +31,14 @@
 
  {"id":9,"username":"vasily","email":"vasiliy@me.com","privilege":2} 
 
+ ##Уровни привилегий.
+
+ Параметр privilege в теле json указывает на уровень доступа пользователя и имеет константные значения: 1 - обычный пользователь, доступны функции просмотра общей и ежедневной статистики, изменение своего пароля и email; 2 - администратор группы, имеет право редактировать все справочники, создавать удалять пользователей в своей группе и деалть простых пользователей администраторами и наоборот. 
+
  ##Сущность "Группа".
 
  При регистрации нового пользователя автоматически создаётся группа имя которой совпадает с именем пользователя. Группа используется для разделения экземпляров статистики одних пользователей от статистики других пользователей. К примеру одному пользователю нужна статистика упоминаний Путина на сайте rbc.ru, другому нужна статистика упоминаний Навального на сайте ria.ru. Обе эти статистики полностью изолированы, первый пользователь не будет видеть статистику второго пользователя. Сущность группа существует только на сервере, приложениям не передаётся. 
  Когда пользователь регистрируется он становиться администратором своей группы. В последствии администратор может создавать новых пользователей в своей группе, пользователи могут так же быть администраторами в этой группе или иметь ограниченные права.
-
-##
 
 ###1.Авторизация клиента, получение токена 
 
@@ -61,12 +63,54 @@
  "Auth-Token: здесь_указывается_токен"
 
 
-###1.2 Управление учётными записями пользователей
+###1.2 Управление учётными записями пользователей. Доступно для администраторов
 
-GET accounts
- curl -H "Content-Type: application/json; charset: UTF-8" -H "Auth-Token: this-is-fake-token" -X GET   http://localhost:8080/catalog/accounts
-[{"id":5,"username":"anton","email":null,"privilege":1},{"id":6,"username":"muslim","email":null,"privilege":2}]
+ * **GET. Запрос всех пользователей**
 
+ Запрос:
+
+ /catalog/accounts
+ 
+ Пример ответа:
+
+ [{"id":5,"username":"anton","email":null,"privilege":1},{"id":6,"username":"muslim","email":null,"privilege":2}]
+
+ Пример теста: curl -H "Content-Type: application/json; charset: UTF-8" -H "Auth-Token: this-is-fake-token" -X GET   http://localhost:8080/catalog/accounts
+
+* **POST. Создание нового пользователя**
+
+ Запрос:
+
+ /catalog/accounts
+ 
+ Пример ответа:
+
+ {"id":8,"username":"egor","email":"anton@me.com","privilege":1}
+
+ Пример теста: curl -H "Content-Type: application/json; charset: UTF-8" -H "Auth-Token: this-is-fake-token" -X POST -d '{"username":"egor","password":"qwerty1","email":"anton@me.com","privilege":1}'   http://localhost:8080/catalog/accounts
+
+* **DELETE. Удаление пользователя**
+
+ Запрос в path variable указывается id пользователя которого нужно удалить:
+
+ /catalog/accounts/{id}
+ 
+ Пример ответа:
+
+ При успешном удалении ответ приходит с http статусом Ok. При отсутствии пользователя, Http статус: NO_CONTENT
+
+ Пример теста: curl -H "Content-Type: application/json; charset: UTF-8" -H "Auth-Token: this-is-fake-token" -X DELETE http://localhost:8080/catalog/accounts/11
+
+ Запросы редактирования пользователей 
+
+PUT update privilege
+curl -H "Content-Type: application/json; charset: UTF-8" -H "Auth-Token: this-is-fake-token" -X PUT -d '{"id":10,"privilege":2}' http://localhost:8080/catalog/accounts/privilege
+
+PUT update email
+curl -H "Content-Type: application/json; charset: UTF-8" -H "Auth-Token: this-is-fake-token" -X PUT -d '{"id":10,"email":"carlson@gmail.com"}' http://localhost:8080/catalog/accounts/email
+
+PUT update password
+curl -H "Content-Type: application/json; charset: UTF-8" -H "Auth-Token: this-is-fake-token" -X PUT -d '{"id":10,"password":"reewr034k"}' http://localhost:8080/catalog/accounts/password
 
 
 ###**2. Запросы работы со справочниками.**##
