@@ -1,6 +1,6 @@
 #Спецификация API 
 
-###1. Начало работы. Оолучение аккаунта.
+###1. Начало работы. Получение аккаунта.
 
 ###1.1.  Регистрация пользователя.
 
@@ -103,23 +103,23 @@
 
  Запросы редактирования пользователей 
 
- **PUT. Изменение привилегий**
+* **PUT. Изменение привилегий**
 
  Пример использования:
 
  curl -H "Content-Type: application/json; charset: UTF-8" -H "Auth-Token: this-is-fake-token" -X PUT -d '{"id":10,"privilege":2}' http://localhost:8080/catalog/accounts/privilege
 
-**PUT. Изменение email**
+* **PUT. Изменение email**
 
  Пример использования:
 
-curl -H "Content-Type: application/json; charset: UTF-8" -H "Auth-Token: this-is-fake-token" -X PUT -d '{"id":10,"email":"carlson@gmail.com"}' http://localhost:8080/catalog/accounts/email
+ curl -H "Content-Type: application/json; charset: UTF-8" -H "Auth-Token: this-is-fake-token" -X PUT -d '{"id":10,"email":"carlson@gmail.com"}' http://localhost:8080/catalog/accounts/email
 
-**PUT. Изменение пароля**
+* **PUT. Изменение пароля**
 
  Пример использования:
 
-curl -H "Content-Type: application/json; charset: UTF-8" -H "Auth-Token: this-is-fake-token" -X PUT -d '{"id":10,"password":"reewr034k"}' http://localhost:8080/catalog/accounts/password
+ curl -H "Content-Type: application/json; charset: UTF-8" -H "Auth-Token: this-is-fake-token" -X PUT -d '{"id":10,"password":"reewr034k"}' http://localhost:8080/catalog/accounts/password
 
 
 ###**2. Запросы работы со справочниками.**##
