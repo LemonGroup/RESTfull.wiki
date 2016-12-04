@@ -103,13 +103,22 @@
 
  Запросы редактирования пользователей 
 
-PUT update privilege
-curl -H "Content-Type: application/json; charset: UTF-8" -H "Auth-Token: this-is-fake-token" -X PUT -d '{"id":10,"privilege":2}' http://localhost:8080/catalog/accounts/privilege
+ **PUT. Изменение привилегий**
 
-PUT update email
+ Пример использования:
+
+ curl -H "Content-Type: application/json; charset: UTF-8" -H "Auth-Token: this-is-fake-token" -X PUT -d '{"id":10,"privilege":2}' http://localhost:8080/catalog/accounts/privilege
+
+**PUT. Изменение email**
+
+ Пример использования:
+
 curl -H "Content-Type: application/json; charset: UTF-8" -H "Auth-Token: this-is-fake-token" -X PUT -d '{"id":10,"email":"carlson@gmail.com"}' http://localhost:8080/catalog/accounts/email
 
-PUT update password
+**PUT. Изменение пароля**
+
+ Пример использования:
+
 curl -H "Content-Type: application/json; charset: UTF-8" -H "Auth-Token: this-is-fake-token" -X PUT -d '{"id":10,"password":"reewr034k"}' http://localhost:8080/catalog/accounts/password
 
 
