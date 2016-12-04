@@ -65,7 +65,7 @@
 
 ------------
 
-###2. Управление учётными записями пользователей.
+###2. Управление учётными записями пользователей. 
 
  * **GET. Запрос всех пользователей**
 
@@ -80,6 +80,22 @@
  Пример теста: 
 
  _curl -H "Content-Type: application/json; charset: UTF-8" -H "Auth-Token: this-is-fake-token" -X GET   http://localhost:8080/catalog/accounts_
+
+ * **GET. Запрос данных своего аккаунта**.
+
+ Запрос:
+
+ _/catalog/accounts/myaccount_
+ 
+ Пример ответа:
+ _{"id":10,"username":"testuser","email":"test@mail.ru","privilege":2}_
+
+ Пример теста:
+ 
+ _curl -H "Content-Type: application/json" -H "Auth-Token: this-is-fake-token" -X GET http://localhost:8080/catalog/accounts/myaccount_
+
+ 
+_{"id":10,"username":"testuser","email":"d00020@mail.ru","privilege":2}_
 
 * **POST. Создание нового пользователя**
 
@@ -127,6 +143,16 @@
  Пример использования:
 
  _curl -H "Content-Type: application/json; charset: UTF-8" -H "Auth-Token: this-is-fake-token" -X PUT -d '{"id":10,"password":"reewr034k"}' http://localhost:8080/catalog/accounts/password_
+
+* **PUT. Сброс пароля. Функция "Забыл пароль".**
+
+ Пример использования:
+
+ _curl -H "Content-Type: application/json" -X POST -d '{"email":"твояпочта@*.ru"}' http://localhost:8080/catalog/accounts/reset_password_
+
+ В теле запроса передаётся своя электронная почта. Если такой email есть в базе данных, то пароль привязанный к данному меняется на случайную последовательность символов, новый пароль вместе с именем пользователя электронным письмо передаётся на указанный в запросе email
+
+
 
 ------------
 
